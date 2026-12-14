@@ -1,0 +1,552 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Menu - Mealora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="mealora-menu">
+
+    <!-- =================================
+         HERO SECTION
+    ================================== -->
+
+    <section class="menu-hero">
+
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+
+        <div class="menu-hero-content">
+
+            <span class="menu-hero-tag">
+                <span class="tag-dot"></span>
+                FRESHLY MADE. HAPPILY SERVED.
+            </span>
+
+            <h1>
+                Your Cravings,
+                <span>Our Kitchen.</span>
+            </h1>
+
+            <p>
+                From comforting classics to exciting new flavours,
+                discover delicious food made to brighten your day
+                and satisfy every craving.
+            </p>
+
+            <div class="menu-hero-actions">
+
+                <a href="#menu-items" class="menu-primary-btn">
+                    Discover Menu
+                    <span>&#8599;</span>
+                </a>
+
+                <div class="hero-fresh-label">
+                    <span>✦</span>
+                    Freshly Prepared
+                </div>
+
+            </div>
+
+            <div class="menu-hero-features">
+
+                <span>Fresh Ingredients</span>
+
+                <span class="feature-dot"></span>
+
+                <span>Authentic Taste</span>
+
+                <span class="feature-dot"></span>
+
+                <span>Made with Love</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Image -->
+
+        <div class="menu-hero-visual">
+
+            <div class="hero-food-circle"></div>
+
+            <div class="hero-food-ring"></div>
+
+            <span class="hero-image-text">
+                GOOD FOOD
+            </span>
+
+            <img src="{% static 'images/hero-pizza.png' %}"
+                 alt="Mealora Fresh Pizza"
+                 class="hero-food-image">
+
+            <div class="hero-floating-card">
+
+                <div class="floating-card-icon">
+                    🍕
+                </div>
+
+                <div>
+                    <h4>Freshly Baked</h4>
+                    <p>Happiness in every bite.</p>
+                </div>
+
+            </div>
+
+            <div class="hero-fresh-stamp">
+                <span>MADE</span>
+                <strong>FRESH</strong>
+                <span>FOR YOU</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOD HIGHLIGHTS
+    ================================== -->
+
+    <section class="menu-benefits">
+
+        <div class="benefit-item">
+
+            <div class="benefit-icon benefit-green">
+                🥬
+            </div>
+
+            <div>
+                <h3>Fresh Ingredients</h3>
+                <p>Quality in every ingredient.</p>
+            </div>
+
+        </div>
+
+        <div class="benefit-item">
+
+            <div class="benefit-icon benefit-orange">
+                🍽️
+            </div>
+
+            <div>
+                <h3>Delicious Recipes</h3>
+                <p>Flavours worth remembering.</p>
+            </div>
+
+        </div>
+
+        <div class="benefit-item">
+
+            <div class="benefit-icon benefit-yellow">
+                👨‍🍳
+            </div>
+
+            <div>
+                <h3>Freshly Prepared</h3>
+                <p>Made with care and passion.</p>
+            </div>
+
+        </div>
+
+        <div class="benefit-item">
+
+            <div class="benefit-icon benefit-pink">
+                ❤️
+            </div>
+
+            <div>
+                <h3>Happy Moments</h3>
+                <p>Good food, better days.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         MENU SECTION
+    ================================== -->
+
+    <section class="menu-items-section" id="menu-items">
+
+        <!-- Section Heading -->
+
+        <div class="menu-section-header">
+
+            <div class="menu-section-title">
+
+                <span class="section-eyebrow">
+                    <span></span>
+                    SOMETHING FOR EVERYONE
+                </span>
+
+                <h2>
+                    Explore Our
+                    <span>Delicious Menu.</span>
+                </h2>
+
+                <p>
+                    Discover your favourite flavours and make
+                    every meal a little more special.
+                </p>
+
+            </div>
+
+            <div class="menu-count-box">
+
+                <strong>{{ foods|length }}</strong>
+
+                <span>Menu Items</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search and Sorting -->
+
+        <form method="GET"
+              action="{% url 'menu' %}"
+              class="menu-toolbar">
+
+            <div class="menu-search">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="20"
+                     height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="11" cy="11" r="8"></circle>
+
+                    <path d="m21 21-4.35-4.35"></path>
+
+                </svg>
+
+                <input type="search"
+                       name="search"
+                       value="{{ request.GET.search }}"
+                       placeholder="What are you craving today?"
+                       aria-label="Search food">
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="menu-filter">
+
+                <label for="food-sort">
+                    Sort by:
+                </label>
+
+                <select name="sort"
+                        id="food-sort"
+                        onchange="this.form.submit()">
+
+                    <option value="">
+                        All Items
+                    </option>
+
+                    <option value="latest"
+                        {% if request.GET.sort == 'latest' %}
+                            selected
+                        {% endif %}>
+                        Latest Arrivals
+                    </option>
+
+                    <option value="price-low"
+                        {% if request.GET.sort == 'price-low' %}
+                            selected
+                        {% endif %}>
+                        Price: Low to High
+                    </option>
+
+                    <option value="price-high"
+                        {% if request.GET.sort == 'price-high' %}
+                            selected
+                        {% endif %}>
+                        Price: High to Low
+                    </option>
+
+                </select>
+
+            </div>
+
+        </form>
+
+
+        <!-- Product Section Heading -->
+
+        <div class="menu-results-heading">
+
+            <h3>All Food Items</h3>
+
+            <span>
+                Showing {{ foods|length }} items
+            </span>
+
+        </div>
+
+
+        <!-- =================================
+             DYNAMIC FOOD PRODUCTS
+        ================================== -->
+
+        <div class="menu-product-grid">
+
+            {% for food in foods %}
+
+            <article class="food-card">
+
+                <!-- Food Image -->
+
+                <div class="food-card-image">
+
+                    {% if food.image %}
+
+                    <img src="{{ food.image.url }}"
+                         alt="{{ food.name }}"
+                         loading="lazy">
+
+                    {% else %}
+
+                    <div class="food-placeholder">
+                        <span>🍽️</span>
+                        <p>No Image Available</p>
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Category -->
+
+                    <span class="food-category">
+                        {{ food.category }}
+                    </span>
+
+
+                    <!-- Availability -->
+
+                    {% if not food.is_available %}
+
+                    <span class="food-sold-out">
+                        Sold Out
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Food Information -->
+
+                <div class="food-card-content">
+
+                    <div class="food-card-meta">
+
+                        {% if food.is_available %}
+
+                        <span class="food-availability available">
+
+                            <span></span>
+
+                            Available
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="food-availability unavailable">
+
+                            <span></span>
+
+                            Currently Unavailable
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h3 class="food-name">
+                        {{ food.name }}
+                    </h3>
+
+                    <p class="food-description">
+                        {{ food.description|truncatewords:18 }}
+                    </p>
+
+
+                    <!-- Price -->
+
+                    <div class="food-price-row">
+
+                        <div class="food-price">
+
+                            <span>Price</span>
+
+                            <strong>₹{{ food.price }}</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cart Button -->
+
+                    {% if food.is_available %}
+
+                    <button type="button"
+                            class="food-cart-btn"
+                            data-food-id="{{ food.id }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="19"
+                             height="19"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M6 7h12l2 14H4L6 7Z"></path>
+
+                            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+
+                        </svg>
+
+                        Add to Cart
+
+                        <span class="cart-plus">+</span>
+
+                    </button>
+
+                    {% else %}
+
+                    <button type="button"
+                            class="food-cart-btn"
+                            disabled>
+
+                        Currently Unavailable
+
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <!-- Empty Menu -->
+
+            <div class="menu-empty">
+
+                <div class="empty-food-icon">
+                    🍽️
+                </div>
+
+                <h3>No Food Items Found</h3>
+
+                <p>
+                    We couldn't find any food items.
+                    Explore our menu again or visit us later
+                    for something delicious.
+                </p>
+
+                <a href="{% url 'menu' %}">
+                    Explore All Foods
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         BOTTOM BANNER
+    ================================== -->
+
+    <section class="menu-bottom-banner">
+
+        <div class="banner-image">
+
+            <div class="banner-food-circle"></div>
+
+            <img src="{% static 'images/hero-burger.png' %}"
+                 alt="Mealora Delicious Burger"
+                 loading="lazy">
+
+            <span class="banner-image-label">
+                SIMPLY DELICIOUS
+            </span>
+
+        </div>
+
+        <div class="banner-content">
+
+            <span class="banner-tag">
+                GOOD FOOD. GOOD MOOD.
+            </span>
+
+            <h2>
+                Great Days Begin
+                <span>With Great Food.</span>
+            </h2>
+
+            <p>
+                Whether it's a quick bite or a special meal,
+                Mealora brings your favourite flavours together
+                for moments worth enjoying.
+            </p>
+
+            <a href="#menu-items" class="banner-btn">
+
+                Find Your Favourite
+
+                <span>&#8599;</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         BOTTOM NOTE
+    ================================== -->
+
+    <div class="menu-bottom-note">
+
+        <span>✦</span>
+
+        Freshly prepared, thoughtfully served,
+        and always made with love.
+
+        <span>✦</span>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1832 @@
+/* =========================================
+   MEALORA - MENU PAGE
+========================================= */
+
+.mealora-menu {
+    --menu-primary: #ff7139;
+    --menu-orange: #e85a24;
+    --menu-dark: #25221f;
+    --menu-green: #24563d;
+    --menu-deep-green: #193f2c;
+    --menu-cream: #fcf7ef;
+    --menu-peach: #ffe2ca;
+    --menu-yellow: #ffdc87;
+    --menu-text: #826f61;
+    --menu-white: #ffffff;
+    --menu-border: #ece3d8;
+
+    width: 100%;
+    padding: 30px 5% 40px;
+    background: var(--menu-cream);
+    color: var(--menu-dark);
+}
+
+.mealora-menu *,
+.mealora-menu *::before,
+.mealora-menu *::after {
+    box-sizing: border-box;
+}
+
+.mealora-menu section {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mealora-menu img {
+    display: block;
+    max-width: 100%;
+}
+
+.mealora-menu a {
+    text-decoration: none;
+}
+
+.mealora-menu button,
+.mealora-menu input,
+.mealora-menu select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.mealora-menu .menu-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    min-height: 530px;
+    background: var(--menu-deep-green);
+    border-radius: 32px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-decoration-one {
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    top: -300px;
+    left: -180px;
+}
+
+.hero-decoration-two {
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.025);
+    bottom: -400px;
+    left: 100px;
+}
+
+
+/* Hero Content */
+
+.mealora-menu .menu-hero-content {
+    padding: 65px 0 65px 55px;
+    position: relative;
+    z-index: 3;
+}
+
+.menu-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--menu-yellow);
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.tag-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--menu-yellow);
+    border-radius: 50%;
+}
+
+.mealora-menu .menu-hero-content h1 {
+    font-size: clamp(43px, 5.3vw, 78px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    color: var(--menu-white);
+    margin: 28px 0 22px;
+}
+
+.mealora-menu .menu-hero-content h1 span {
+    display: block;
+    color: var(--menu-yellow);
+}
+
+.mealora-menu .menu-hero-content > p {
+    max-width: 510px;
+    font-size: 15px;
+    line-height: 1.95;
+    color: #c6d7cd;
+    margin: 0 0 32px;
+}
+
+
+/* Hero Buttons */
+
+.menu-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 16px 24px;
+    background: var(--menu-primary);
+    color: var(--menu-dark);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.menu-primary-btn > span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.menu-primary-btn:hover {
+    background: var(--menu-yellow);
+    color: var(--menu-dark);
+    transform: translateY(-3px);
+}
+
+.hero-fresh-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #e5ede8;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.hero-fresh-label > span {
+    color: var(--menu-yellow);
+    font-size: 23px;
+}
+
+
+/* Hero Features */
+
+.menu-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 40px;
+    padding-top: 23px;
+}
+
+.menu-hero-features > span {
+    font-size: 11px;
+    color: #d0dfd4;
+    font-weight: 500;
+}
+
+.menu-hero-features .feature-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--menu-yellow);
+}
+
+
+/* =========================================
+   HERO VISUAL
+========================================= */
+
+.menu-hero-visual {
+    position: relative;
+    min-width: 0;
+    min-height: 530px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-food-circle {
+    position: absolute;
+    width: 78%;
+    max-width: 480px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #33694b;
+}
+
+.hero-food-ring {
+    position: absolute;
+    width: 88%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.hero-image-text {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.07);
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 900;
+    white-space: nowrap;
+    letter-spacing: -2px;
+}
+
+.hero-food-image {
+    position: relative;
+    width: 88%;
+    max-width: 520px;
+    height: 420px;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.25));
+    animation: mealoraFoodFloat 5s ease-in-out infinite;
+}
+
+@keyframes mealoraFoodFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+/* Floating Food Card */
+
+.hero-floating-card {
+    position: absolute;
+    left: 25px;
+    bottom: 35px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--menu-white);
+    padding: 14px 19px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.floating-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--menu-peach);
+    font-size: 25px;
+}
+
+.hero-floating-card h4 {
+    font-size: 14px;
+    color: var(--menu-dark);
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.hero-floating-card p {
+    font-size: 11px;
+    color: var(--menu-text);
+    margin: 0;
+}
+
+
+/* Fresh Stamp */
+
+.hero-fresh-stamp {
+    position: absolute;
+    right: 25px;
+    top: 30px;
+    z-index: 4;
+    width: 100px;
+    height: 100px;
+    background: var(--menu-yellow);
+    color: var(--menu-deep-green);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(10deg);
+    outline: 1px dashed var(--menu-green);
+    outline-offset: -7px;
+}
+
+.hero-fresh-stamp span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-fresh-stamp strong {
+    font-size: 20px;
+    font-weight: 900;
+    margin: 3px 0;
+}
+
+
+/* =========================================
+   BENEFITS SECTION
+========================================= */
+
+.menu-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--menu-white);
+    border: 1px solid var(--menu-border);
+    border-radius: 20px;
+    padding: 24px 10px;
+    margin-top: 22px;
+    margin-bottom: 75px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 5px 20px;
+    border-right: 1px solid var(--menu-border);
+    min-width: 0;
+}
+
+.benefit-item:last-child {
+    border-right: none;
+}
+
+.benefit-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.benefit-green {
+    background: #e3eddf;
+}
+
+.benefit-orange {
+    background: #ffe6d5;
+}
+
+.benefit-yellow {
+    background: #fff1c6;
+}
+
+.benefit-pink {
+    background: #ffe5e5;
+}
+
+.benefit-item h3 {
+    color: var(--menu-dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.benefit-item p {
+    color: var(--menu-text);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================================
+   MENU SECTION HEADING
+========================================= */
+
+.menu-items-section {
+    margin-bottom: 75px;
+    scroll-margin-top: 120px;
+}
+
+.menu-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #b84c20;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.section-eyebrow > span {
+    width: 25px;
+    height: 2px;
+    background: var(--menu-primary);
+}
+
+.menu-section-title h2 {
+    color: var(--menu-dark);
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin: 15px 0 12px;
+}
+
+.menu-section-title h2 span {
+    color: var(--menu-green);
+}
+
+.menu-section-title p {
+    color: var(--menu-text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.menu-count-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    min-height: 90px;
+    background: #e4eddf;
+    border-radius: 16px;
+    flex-shrink: 0;
+    padding: 15px;
+}
+
+.menu-count-box strong {
+    color: var(--menu-green);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.menu-count-box span {
+    color: var(--menu-green);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   SEARCH AND SORTING TOOLBAR
+========================================= */
+
+.mealora-menu .menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 12px;
+    background: var(--menu-white);
+    border: 1px solid var(--menu-border);
+    border-radius: 17px;
+    margin-bottom: 28px;
+}
+
+
+/* Search */
+
+.mealora-menu .menu-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+    max-width: 700px;
+    padding: 5px 5px 5px 16px;
+    background: #fcf9f5;
+    border: 1px solid var(--menu-border);
+    border-radius: 10px;
+    transition: border-color 0.3s ease;
+}
+
+.menu-search > svg {
+    color: var(--menu-text);
+    flex-shrink: 0;
+}
+
+.mealora-menu .menu-search input {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--menu-dark);
+    font-size: 13px;
+}
+
+.mealora-menu .menu-search input::placeholder {
+    color: #93877e;
+}
+
+.mealora-menu .menu-search:focus-within {
+    border-color: var(--menu-primary);
+    box-shadow: 0 0 0 3px rgba(255, 113, 57, 0.08);
+}
+
+.mealora-menu .menu-search button {
+    min-height: 42px;
+    padding: 10px 23px;
+    background: var(--menu-primary);
+    color: var(--menu-dark);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.mealora-menu .menu-search button:hover {
+    background: var(--menu-yellow);
+}
+
+
+/* Sorting */
+
+.mealora-menu .menu-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.menu-filter label {
+    font-size: 12px;
+    color: var(--menu-text);
+    white-space: nowrap;
+}
+
+.mealora-menu .menu-filter select {
+    min-width: 190px;
+    height: 48px;
+    padding: 0 13px;
+    background: #fcf9f5;
+    border: 1px solid var(--menu-border);
+    border-radius: 9px;
+    color: var(--menu-dark);
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+}
+
+.mealora-menu .menu-filter select:focus {
+    border-color: var(--menu-primary);
+}
+
+
+/* =========================================
+   RESULTS HEADING
+========================================= */
+
+.menu-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.menu-results-heading h3 {
+    color: var(--menu-dark);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.menu-results-heading > span {
+    color: var(--menu-text);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   FOOD PRODUCT GRID
+========================================= */
+
+.mealora-menu .menu-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   FOOD PRODUCT CARD
+========================================= */
+
+.mealora-menu .food-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--menu-white);
+    border: 1px solid var(--menu-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.mealora-menu .food-card:hover {
+    transform: translateY(-6px);
+    border-color: #e5c6b0;
+    box-shadow: 0 18px 40px rgba(67, 43, 24, 0.08);
+}
+
+
+/* =========================================
+   FOOD CARD IMAGE
+========================================= */
+
+.mealora-menu .food-card-image {
+    position: relative;
+    height: 230px;
+    background: #f2e9df;
+    overflow: hidden;
+}
+
+.mealora-menu .food-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.mealora-menu .food-card:hover .food-card-image img {
+    transform: scale(1.07);
+}
+
+.food-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.10),
+        transparent 50%
+    );
+    pointer-events: none;
+}
+
+
+/* Category Label */
+
+.mealora-menu .food-category {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    max-width: calc(100% - 28px);
+    padding: 8px 14px;
+    background: var(--menu-white);
+    border-radius: 7px;
+    color: var(--menu-green);
+    font-size: 11px;
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* Sold Out Label */
+
+.food-sold-out {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 12px;
+    background: #9f3333;
+    color: var(--menu-white);
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* No Food Image */
+
+.food-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--menu-peach);
+}
+
+.food-placeholder span {
+    font-size: 45px;
+}
+
+.food-placeholder p {
+    font-size: 12px;
+    color: var(--menu-text);
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   FOOD CARD CONTENT
+========================================= */
+
+.mealora-menu .food-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.food-card-meta {
+    margin-bottom: 11px;
+}
+
+
+/* Availability */
+
+.food-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.food-availability > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.food-availability.available {
+    color: #3b7946;
+}
+
+.food-availability.available > span {
+    background: #579d5c;
+}
+
+.food-availability.unavailable {
+    color: #a84444;
+}
+
+.food-availability.unavailable > span {
+    background: #a84444;
+}
+
+
+/* Food Name */
+
+.mealora-menu .food-name {
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--menu-dark);
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Description */
+
+.mealora-menu .food-description {
+    color: var(--menu-text);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   FOOD PRICE
+========================================= */
+
+.food-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 15px 0;
+    border-top: 1px dashed var(--menu-border);
+}
+
+.mealora-menu .food-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.food-price > span {
+    font-size: 12px;
+    color: var(--menu-text);
+    font-weight: 500;
+}
+
+.food-price > strong {
+    color: var(--menu-green);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+
+/* =========================================
+   ADD TO CART BUTTON
+========================================= */
+
+.mealora-menu .food-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 47px;
+    padding: 10px 15px;
+    background: #fff0e6;
+    color: #a63c14;
+    border: 1px solid #ffd9c2;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.food-cart-btn svg {
+    flex-shrink: 0;
+}
+
+.cart-plus {
+    margin-left: auto;
+    font-size: 23px;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.mealora-menu .food-cart-btn:hover {
+    background: var(--menu-primary);
+    border-color: var(--menu-primary);
+    color: var(--menu-dark);
+}
+
+.mealora-menu .food-cart-btn:active {
+    transform: scale(0.98);
+}
+
+.mealora-menu .food-cart-btn:disabled {
+    background: #eeece9;
+    color: #817d77;
+    border-color: #eeece9;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   EMPTY MENU
+========================================= */
+
+.mealora-menu .menu-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 350px;
+    padding: 50px 25px;
+    background: var(--menu-white);
+    border: 1px dashed #dfd1c3;
+    border-radius: 22px;
+}
+
+.empty-food-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    background: var(--menu-peach);
+    border-radius: 50%;
+    font-size: 45px;
+    margin-bottom: 23px;
+}
+
+.menu-empty h3 {
+    color: var(--menu-dark);
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.menu-empty p {
+    max-width: 430px;
+    color: var(--menu-text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 25px;
+}
+
+.menu-empty a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    background: var(--menu-green);
+    color: var(--menu-white);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.menu-empty a:hover {
+    background: var(--menu-deep-green);
+}
+
+
+/* =========================================
+   BOTTOM BANNER
+========================================= */
+
+.mealora-menu .menu-bottom-banner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    background: #ffe1c8;
+    min-height: 365px;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+
+/* Banner Image */
+
+.banner-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 365px;
+    overflow: hidden;
+}
+
+.banner-food-circle {
+    position: absolute;
+    width: 72%;
+    max-width: 350px;
+    aspect-ratio: 1;
+    background: #ffca9f;
+    border-radius: 50%;
+}
+
+.banner-image img {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 440px;
+    height: 320px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 20px rgba(76, 42, 20, 0.15));
+}
+
+.banner-image-label {
+    position: absolute;
+    bottom: 23px;
+    left: 25px;
+    z-index: 3;
+    padding: 9px 14px;
+    background: var(--menu-white);
+    color: var(--menu-green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 6px;
+}
+
+
+/* Banner Content */
+
+.banner-content {
+    padding: 45px 55px 45px 20px;
+}
+
+.banner-tag {
+    display: inline-block;
+    color: #a84722;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.banner-content h2 {
+    font-size: clamp(30px, 3.8vw, 53px);
+    color: var(--menu-dark);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin: 18px 0;
+}
+
+.banner-content h2 span {
+    display: block;
+    color: var(--menu-green);
+}
+
+.banner-content p {
+    max-width: 480px;
+    color: #775d4a;
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0 0 25px;
+}
+
+.banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 14px 22px;
+    background: var(--menu-green);
+    color: var(--menu-white);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.banner-btn > span {
+    font-size: 19px;
+}
+
+.banner-btn:hover {
+    background: var(--menu-deep-green);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   BOTTOM NOTE
+========================================= */
+
+.menu-bottom-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--menu-text);
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 30px 10px 0;
+}
+
+.menu-bottom-note > span {
+    color: var(--menu-orange);
+    font-size: 17px;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.mealora-menu a:focus-visible,
+.mealora-menu button:focus-visible,
+.mealora-menu select:focus-visible {
+    outline: 3px solid var(--menu-orange);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   LARGE TABLET / LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .mealora-menu {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .mealora-menu .menu-hero {
+        min-height: 470px;
+    }
+
+    .mealora-menu .menu-hero-content {
+        padding: 45px 0 45px 35px;
+    }
+
+    .menu-hero-visual {
+        min-height: 470px;
+    }
+
+    .hero-food-image {
+        height: 350px;
+    }
+
+    .mealora-menu .menu-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .benefit-item {
+        padding-left: 13px;
+        padding-right: 13px;
+        gap: 10px;
+    }
+
+    .benefit-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+
+    .benefit-item h3 {
+        font-size: 12px;
+    }
+
+    .benefit-item p {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+    .mealora-menu .menu-hero {
+        grid-template-columns: 1fr 0.9fr;
+    }
+
+    .mealora-menu .menu-hero-content h1 {
+        font-size: 46px;
+        letter-spacing: -2px;
+    }
+
+    .menu-hero-tag {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-food-image {
+        height: 300px;
+    }
+
+    .hero-fresh-stamp {
+        width: 80px;
+        height: 80px;
+        right: 18px;
+        top: 25px;
+    }
+
+    .hero-fresh-stamp strong {
+        font-size: 16px;
+    }
+
+    .hero-fresh-stamp span {
+        font-size: 8px;
+    }
+
+    .hero-floating-card {
+        left: 15px;
+        bottom: 25px;
+        padding: 12px;
+    }
+
+    .menu-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 0;
+        padding: 25px 10px;
+        margin-bottom: 55px;
+    }
+
+    .benefit-item {
+        padding: 5px 22px;
+    }
+
+    .benefit-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .benefit-item h3 {
+        font-size: 14px;
+    }
+
+    .benefit-item p {
+        font-size: 12px;
+    }
+
+    .mealora-menu .food-card-image {
+        height: 200px;
+    }
+
+    .mealora-menu .food-card-content {
+        padding: 15px;
+    }
+
+    .mealora-menu .food-name {
+        font-size: 18px;
+    }
+
+    .food-price > strong {
+        font-size: 23px;
+    }
+
+    .banner-content {
+        padding: 35px 30px 35px 10px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .mealora-menu {
+        padding: 18px 16px 30px;
+    }
+
+    .mealora-menu .menu-hero {
+        grid-template-columns: 1fr;
+        border-radius: 23px;
+    }
+
+    .mealora-menu .menu-hero-content {
+        padding: 38px 28px 15px;
+    }
+
+    .mealora-menu .menu-hero-content h1 {
+        font-size: 50px;
+    }
+
+    .mealora-menu .menu-hero-content > p {
+        font-size: 14px;
+    }
+
+    .menu-hero-visual {
+        min-height: 370px;
+    }
+
+    .hero-food-image {
+        height: 330px;
+    }
+
+    .hero-food-circle {
+        max-width: 320px;
+    }
+
+    .hero-food-ring {
+        max-width: 360px;
+    }
+
+    .hero-image-text {
+        top: 15px;
+        font-size: 45px;
+    }
+
+    .menu-hero-features {
+        margin-top: 28px;
+        padding-top: 20px;
+    }
+
+    .hero-floating-card {
+        left: 20px;
+        bottom: 20px;
+    }
+
+    .hero-fresh-stamp {
+        right: 25px;
+        top: 15px;
+    }
+
+    .menu-section-title h2 {
+        font-size: 35px;
+        letter-spacing: -1.3px;
+    }
+
+    .mealora-menu .menu-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .mealora-menu .menu-search {
+        max-width: 100%;
+    }
+
+    .mealora-menu .menu-filter {
+        justify-content: space-between;
+    }
+
+    .mealora-menu .menu-filter select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mealora-menu .menu-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .mealora-menu .food-card-image {
+        height: 220px;
+    }
+
+    .mealora-menu .menu-bottom-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-image {
+        min-height: 300px;
+    }
+
+    .banner-image img {
+        height: 280px;
+    }
+
+    .banner-content {
+        padding: 25px 30px 40px;
+    }
+
+    .menu-items-section {
+        margin-bottom: 50px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .mealora-menu {
+        padding: 15px 13px 25px;
+    }
+
+    .mealora-menu .menu-hero-content {
+        padding: 30px 22px 10px;
+    }
+
+    .mealora-menu .menu-hero-content h1 {
+        font-size: clamp(34px, 9vw, 45px);
+        letter-spacing: -1.5px;
+        margin: 22px 0 18px;
+    }
+
+    .menu-hero-tag {
+        font-size: 8px;
+        padding: 9px 12px;
+    }
+
+    .mealora-menu .menu-hero-content > p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .menu-hero-actions {
+        gap: 14px;
+    }
+
+    .menu-primary-btn {
+        padding: 13px 18px;
+        gap: 18px;
+        font-size: 12px;
+    }
+
+    .hero-fresh-label {
+        font-size: 10px;
+    }
+
+    .menu-hero-features {
+        gap: 8px;
+        margin-top: 25px;
+    }
+
+    .menu-hero-features > span {
+        font-size: 10px;
+    }
+
+    .menu-hero-visual {
+        min-height: 300px;
+    }
+
+    .hero-food-image {
+        height: 255px;
+    }
+
+    .hero-food-circle {
+        width: 75%;
+    }
+
+    .hero-floating-card {
+        left: 13px;
+        bottom: 15px;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .floating-card-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .hero-floating-card h4 {
+        font-size: 11px;
+    }
+
+    .hero-floating-card p {
+        font-size: 9px;
+    }
+
+    .hero-fresh-stamp {
+        width: 70px;
+        height: 70px;
+        right: 15px;
+        top: 10px;
+    }
+
+    .hero-fresh-stamp strong {
+        font-size: 14px;
+    }
+
+    .hero-fresh-stamp span {
+        font-size: 7px;
+    }
+
+
+    /* Benefits */
+
+    .menu-benefits {
+        padding: 20px 8px;
+        gap: 20px 0;
+        margin-top: 15px;
+        margin-bottom: 45px;
+    }
+
+    .benefit-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 5px 14px;
+    }
+
+    .benefit-item h3 {
+        font-size: 12px;
+    }
+
+    .benefit-item p {
+        font-size: 10px;
+    }
+
+    .benefit-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+
+
+    /* Section Heading */
+
+    .menu-section-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .section-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.7px;
+    }
+
+    .section-eyebrow > span {
+        width: 14px;
+        flex-shrink: 0;
+    }
+
+    .menu-section-title h2 {
+        font-size: 29px;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .menu-section-title h2 span {
+        display: block;
+    }
+
+    .menu-section-title p {
+        font-size: 12px;
+    }
+
+    .menu-count-box {
+        min-width: 65px;
+        min-height: 65px;
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    .menu-count-box strong {
+        font-size: 23px;
+    }
+
+    .menu-count-box span {
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+
+    /* Toolbar */
+
+    .mealora-menu .menu-toolbar {
+        padding: 9px;
+        margin-bottom: 24px;
+        border-radius: 13px;
+    }
+
+    .mealora-menu .menu-search {
+        gap: 8px;
+        padding-left: 10px;
+    }
+
+    .menu-search > svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .mealora-menu .menu-search input {
+        font-size: 11px;
+    }
+
+    .mealora-menu .menu-search button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .mealora-menu .menu-filter select {
+        font-size: 12px;
+    }
+
+    .menu-results-heading h3 {
+        font-size: 17px;
+    }
+
+    .menu-results-heading > span {
+        font-size: 11px;
+    }
+
+
+    /* Product Cards */
+
+    .mealora-menu .menu-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mealora-menu .food-card {
+        border-radius: 14px;
+    }
+
+    .mealora-menu .food-card-image {
+        height: 155px;
+    }
+
+    .mealora-menu .food-category {
+        top: 9px;
+        left: 9px;
+        padding: 6px 9px;
+        font-size: 9px;
+    }
+
+    .mealora-menu .food-card-content {
+        padding: 12px;
+    }
+
+    .food-card-meta {
+        margin-bottom: 8px;
+    }
+
+    .food-availability {
+        font-size: 9px;
+    }
+
+    .food-availability > span {
+        width: 5px;
+        height: 5px;
+    }
+
+    .mealora-menu .food-name {
+        font-size: 15px;
+        margin-bottom: 7px;
+    }
+
+    .mealora-menu .food-description {
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 13px;
+    }
+
+    .food-price-row {
+        padding: 12px 0;
+    }
+
+    .mealora-menu .food-price {
+        gap: 5px;
+    }
+
+    .food-price > span {
+        font-size: 10px;
+    }
+
+    .food-price > strong {
+        font-size: 18px;
+    }
+
+    .mealora-menu .food-cart-btn {
+        min-height: 40px;
+        padding: 9px;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .food-cart-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .cart-plus {
+        font-size: 17px;
+    }
+
+
+    /* Bottom Banner */
+
+    .mealora-menu .menu-bottom-banner {
+        border-radius: 20px;
+    }
+
+    .banner-image {
+        min-height: 250px;
+    }
+
+    .banner-image img {
+        height: 230px;
+    }
+
+    .banner-content {
+        padding: 20px 23px 30px;
+    }
+
+    .banner-content h2 {
+        font-size: 33px;
+    }
+
+    .banner-content p {
+        font-size: 13px;
+    }
+
+    .banner-image-label {
+        font-size: 8px;
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .menu-bottom-note {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .mealora-menu .menu-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mealora-menu .food-card-image {
+        height: 220px;
+    }
+
+    .mealora-menu .food-card-content {
+        padding: 18px;
+    }
+
+    .mealora-menu .food-name {
+        font-size: 20px;
+    }
+
+    .mealora-menu .food-description {
+        font-size: 13px;
+    }
+
+    .mealora-menu .food-cart-btn {
+        font-size: 13px;
+    }
+
+    .menu-count-box {
+        display: none;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mealora-menu *,
+    .mealora-menu *::before,
+    .mealora-menu *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

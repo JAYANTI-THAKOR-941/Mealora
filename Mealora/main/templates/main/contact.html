@@ -1,0 +1,416 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Mealora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="mealora-contact">
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="contact-hero">
+
+        <span class="contact-tag">LET'S GET IN TOUCH</span>
+
+        <h1>
+            Good Food.
+            <span>Great Conversations.</span>
+        </h1>
+
+        <p>
+            Have a question, suggestion or feedback?
+            We'd love to hear from you. Let's make your
+            Mealora experience even better.
+        </p>
+
+        <div class="hero-decoration decoration-one"></div>
+        <div class="hero-decoration decoration-two"></div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT INFORMATION
+    ========================== -->
+
+    <section class="contact-info-grid">
+
+        <div class="contact-info-card contact-green">
+
+            <div class="contact-icon">☎</div>
+
+            <span class="info-label">01 / CALL US</span>
+
+            <h2>Let's Talk.</h2>
+
+            <p>
+                Have questions about our food or services?
+                Get in touch with our team.
+            </p>
+
+            {% if contact_phone %}
+                <a href="tel:{{ contact_phone }}">
+                    {{ contact_phone }}
+                </a>
+            {% else %}
+                <span>Phone number coming soon</span>
+            {% endif %}
+
+        </div>
+
+        <div class="contact-info-card contact-peach">
+
+            <div class="contact-icon">✉</div>
+
+            <span class="info-label">02 / EMAIL US</span>
+
+            <h2>Drop a Message.</h2>
+
+            <p>
+                Share your questions, suggestions or
+                valuable feedback with us.
+            </p>
+
+            {% if contact_email %}
+                <a href="mailto:{{ contact_email }}">
+                    {{ contact_email }}
+                </a>
+            {% else %}
+                <span>Use our contact form below</span>
+            {% endif %}
+
+        </div>
+
+        <div class="contact-info-card contact-yellow">
+
+            <div class="contact-icon">📍</div>
+
+            <span class="info-label">03 / FIND US</span>
+
+            <h2>Come Say Hello.</h2>
+
+            <p>
+                Discover more about Mealora and
+                our passion for delicious food.
+            </p>
+
+            <span>
+                {{ contact_address|default:"Address coming soon" }}
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT FORM SECTION
+    ========================== -->
+
+    <section class="contact-main">
+
+        <!-- Left Side -->
+
+        <div class="contact-banner">
+
+            <span class="contact-banner-tag">
+                ALWAYS HERE FOR YOU
+            </span>
+
+            <h2>
+                We're Here<br>
+                <span>to Help.</span>
+            </h2>
+
+            <p>
+                Whether it's about your favourite meal,
+                an order or a new suggestion, your
+                feedback matters to us.
+            </p>
+
+            <img src="{% static 'images/hero-pizza.png' %}"
+                 alt="Mealora Delicious Pizza"
+                 loading="lazy">
+
+            <div class="contact-banner-footer">
+
+                <h3>Good Food. Good Mood.</h3>
+
+                <p>
+                    Your happiness is our inspiration.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Right Side -->
+
+        <div class="contact-form-container">
+
+            <span class="contact-tag">WRITE TO US</span>
+
+            <h2>Send a Message</h2>
+
+            <p class="contact-form-description">
+                Fill out the form below to connect with our team.
+            </p>
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="contact-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="contact-form">
+
+                {% csrf_token %}
+
+                <div class="contact-form-row">
+
+                    <div class="contact-form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Your full name"
+                               maxlength="100"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="contact-form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Your email address"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="phone">
+                        Phone Number (Optional)
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter phone number"
+                           autocomplete="tel"
+                           maxlength="20">
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="subject">Subject</label>
+
+                    <select name="subject" id="subject" required>
+
+                        <option value="">Select a subject</option>
+
+                        <option value="General Inquiry">
+                            General Inquiry
+                        </option>
+
+                        <option value="Order Support">
+                            Order Support
+                        </option>
+
+                        <option value="Food Feedback">
+                            Food Feedback
+                        </option>
+
+                        <option value="Suggestion">
+                            Suggestion
+                        </option>
+
+                        <option value="Business Inquiry">
+                            Business Inquiry
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="message">Your Message</label>
+
+                    <textarea name="message"
+                              id="message"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Tell us how we can help you..."
+                              required></textarea>
+
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+
+                    Send Message
+
+                    <span>&rarr;</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FAQ SECTION
+    ========================== -->
+
+    <section class="contact-faq">
+
+        <div class="faq-heading">
+
+            <span class="contact-tag">QUICK ANSWERS</span>
+
+            <h2>
+                Frequently Asked
+                <span>Questions.</span>
+            </h2>
+
+            <p>
+                Find answers to some common questions
+                about Mealora.
+            </p>
+
+            <img src="{% static 'images/hero-burger.png' %}"
+                 alt="Mealora Food"
+                 loading="lazy">
+
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+
+                <summary>
+                    How can I place an order?
+                </summary>
+
+                <p>
+                    Visit our menu page to explore available
+                    dishes and ordering options.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    How can I contact customer support?
+                </summary>
+
+                <p>
+                    You can contact our team by submitting
+                    the contact form available on this page.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    Can I share feedback about my food?
+                </summary>
+
+                <p>
+                    Absolutely! Select Food Feedback in the
+                    contact form and share your experience.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    Does Mealora accept business inquiries?
+                </summary>
+
+                <p>
+                    You can reach out to us by selecting
+                    Business Inquiry in the contact form.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    How can I create a Mealora account?
+                </summary>
+
+                <p>
+                    Visit our registration page and register
+                    using your name, email address and password.
+                </p>
+
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION
+    ========================== -->
+
+    <section class="contact-cta">
+
+        <div class="contact-cta-content">
+
+            <span>GOOD FOOD, GOOD MOOD</span>
+
+            <h2>Hungry for Something Delicious?</h2>
+
+            <p>
+                Explore our menu and discover your next
+                favourite meal.
+            </p>
+
+        </div>
+
+        <a href="{% url 'menu' %}" class="contact-cta-btn">
+            Explore Our Menu &rarr;
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

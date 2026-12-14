@@ -1,0 +1,229 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Login - Mealora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <!-- ================= LEFT SIDE - LOGIN FORM ================= -->
+
+        <div class="login-content">
+
+            <span class="login-tag">WELCOME BACK</span>
+
+            <h1>Login to Mealora</h1>
+
+            <p class="login-description">
+                Good food is waiting for you! Login to continue.
+            </p>
+
+
+            <!-- ================= DJANGO MESSAGES ================= -->
+
+            {% if messages %}
+
+            <div class="login-messages">
+
+                {% for message in messages %}
+
+                <div class="login-message {{ message.tags }}" role="status">
+
+                    <div class="message-icon">
+
+                        {% if 'success' in message.tags %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        {% elif 'error' in message.tags %}
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        {% elif 'warning' in message.tags %}
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        {% else %}
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        {% endif %}
+
+                    </div>
+
+                    <span class="message-text">
+                        {{ message }}
+                    </span>
+
+                    <button type="button" class="message-close" aria-label="Close message">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= LOGIN FORM ================= -->
+
+            <form method="POST" class="login-form">
+
+                {% csrf_token %}
+
+                <!-- Email Address -->
+
+                <div class="login-form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email address"
+                        autocomplete="email" required>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="login-form-group">
+
+                    <label for="password">Password</label>
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                        autocomplete="current-password" required>
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button type="submit" class="login-submitbtn">
+                    Login to Account
+                </button>
+
+            </form>
+
+
+            <!-- ================= DIVIDER ================= -->
+
+            <div class="login-divider">
+
+                <span></span>
+
+                <p>New to Mealora?</p>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ================= REGISTER BUTTON ================= -->
+
+            <a href="{% url 'register' %}" class="create-account-btn">
+
+                Create an Account
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE - FOOD BANNER ================= -->
+
+        <div class="login-banner">
+
+            <span class="login-banner-tag">
+                GOOD FOOD, GOOD MOOD
+            </span>
+
+            <h2>
+                Happiness in<br>
+                <span>Every Bite.</span>
+            </h2>
+
+            <p>
+                Discover mouth-watering meals made with
+                fresh ingredients and delivered with love.
+            </p>
+
+            <img src="{% static 'images/hero-burger.png' %}" alt="Mealora Delicious Burger">
+
+
+            <!-- Banner Bottom -->
+
+            <div class="login-banner-bottom">
+
+                <h3>Freshly made. Perfectly served.</h3>
+
+                <p>Great taste starts with Mealora.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+{% block extra_js %}
+
+<script>
+
+    document.querySelectorAll('.login-message').forEach(function (msg) {
+
+        function hideMessage() {
+
+            msg.classList.add('hide-message');
+
+            setTimeout(function () {
+
+                msg.remove();
+
+            }, 500);
+
+        }
+
+
+        // Automatically hide message after 3 seconds
+
+        const timer = setTimeout(hideMessage, 3000);
+
+
+        // Manually close message
+
+        const closeBtn = msg.querySelector('.message-close');
+
+        if (closeBtn) {
+
+            closeBtn.addEventListener('click', function () {
+
+                clearTimeout(timer);
+
+                hideMessage();
+
+            });
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

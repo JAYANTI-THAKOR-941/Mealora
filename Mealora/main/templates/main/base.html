@@ -1,0 +1,763 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Mealora{% endblock %}</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div class="container topbar-container">
+
+            <div class="topbar-left">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Delivering Happiness to Your Doorstep
+
+            </div>
+
+            <div class="topbar-right">
+
+                <a href="#">
+                    <i class="fa-solid fa-headset"></i>
+                    Help &amp; Support
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header" id="header">
+
+        <div class="container header-container">
+
+            <!-- Logo -->
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="logo-text">
+
+                    Meal<span>ora</span>
+
+                    <small>Good Food, Good Mood.</small>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="navbar" id="navbar">
+
+                <a href="/" class="nav-link">Home</a>
+
+                <a href="/menu/" class="nav-link">Our Menu</a>
+
+                <a href="/about/" class="nav-link">About Us</a>
+
+                <a href="/offers/" class="nav-link">Offers</a>
+
+                <a href="/contact/" class="nav-link">Contact</a>
+
+            </nav>
+
+
+            <!-- Header Actions -->
+
+            <div class="header-actions">
+
+                <button type="button"
+                        class="icon-btn search-btn"
+                        aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+
+                <!-- Shopping Cart -->
+
+                <a href="/cart/"
+                   class="icon-btn cart-btn"
+                   aria-label="Shopping cart">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span class="cart-count">0</span>
+
+                </a>
+
+
+                <!-- ================= USER PROFILE ================= -->
+
+                {% if request.session.user_id %}
+
+                    <div class="account-profile" id="accountProfile">
+
+                        <button type="button"
+                                class="account-trigger"
+                                id="profileToggle"
+                                aria-label="Open account for {{ request.session.user_name }}"
+                                aria-expanded="false"
+                                aria-controls="profileDropdown">
+
+                            <span class="account-avatar">
+                                {{ request.session.user_name|first|upper }}
+                            </span>
+
+                        </button>
+
+
+                        <!-- Profile Dropdown -->
+
+                        <section class="account-dropdown"
+                                 id="profileDropdown"
+                                 aria-label="Your Mealora account"
+                                 hidden>
+
+                            <div class="account-dropdown-top">
+
+                                <span class="account-email">
+                                    {{ request.session.user_email }}
+                                </span>
+
+                                <button type="button"
+                                        class="account-close"
+                                        id="profileClose"
+                                        aria-label="Close account">
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- User Details -->
+
+                            <div class="account-identity">
+
+                                <span class="account-avatar account-avatar-large">
+
+                                    {{ request.session.user_name|first|upper }}
+
+                                </span>
+
+                                <h3>
+                                    Hi, {{ request.session.user_name }}!
+                                </h3>
+
+                                <p>
+                                    Welcome to your Mealora account
+                                </p>
+
+                            </div>
+
+
+                            <!-- Account Links -->
+
+                            <div class="account-links">
+
+                                <a href="/menu/" class="account-link">
+
+                                    <i class="fa-solid fa-utensils"></i>
+
+                                    Explore Menu
+
+                                    <i class="fa-solid fa-chevron-right account-chevron"></i>
+
+                                </a>
+
+                                <a href="/cart/" class="account-link">
+
+                                    <i class="fa-solid fa-bag-shopping"></i>
+
+                                    My Cart
+
+                                    <i class="fa-solid fa-chevron-right account-chevron"></i>
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Logout Form -->
+
+                            <form method="POST"
+                                  action="{% url 'logout' %}"
+                                  class="account-logout-form">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="account-logout">
+
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                                    Sign out
+
+                                </button>
+
+                            </form>
+
+                            <p class="account-footer-note">
+                                Good Food, Good Mood.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="login-btn">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        Sign In
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Mobile Menu -->
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= GLOBAL DJANGO MESSAGES ================= -->
+
+    {% if messages %}
+
+        <div class="mealora-notifications"
+             id="notificationContainer">
+
+            {% for message in messages %}
+
+                <div class="mealora-toast {{ message.tags }}"
+                     role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">
+
+
+                    <!-- Notification Icon -->
+
+                    <div class="toast-icon">
+
+                        {% if 'success' in message.tags %}
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        {% elif 'error' in message.tags %}
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                        {% elif 'warning' in message.tags %}
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        {% else %}
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Notification Content -->
+
+                    <div class="toast-content">
+
+                        <h4>
+
+                            {% if 'success' in message.tags %}
+
+                                Success!
+
+                            {% elif 'error' in message.tags %}
+
+                                Error!
+
+                            {% elif 'warning' in message.tags %}
+
+                                Warning!
+
+                            {% else %}
+
+                                Notification
+
+                            {% endif %}
+
+                        </h4>
+
+                        <p>{{ message }}</p>
+
+                    </div>
+
+
+                    <!-- Close Button -->
+
+                    <button type="button"
+                            class="toast-close"
+                            aria-label="Close notification">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+
+                    <!-- Progress Bar -->
+
+                    <div class="toast-progress"
+                         aria-hidden="true"></div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <!-- Brand Information -->
+
+                <div class="footer-brand">
+
+                    <a href="/" class="logo footer-logo">
+
+                        <div class="logo-icon">
+
+                            <i class="fa-solid fa-utensils"></i>
+
+                        </div>
+
+                        <div class="logo-text">
+
+                            Meal<span>ora</span>
+
+                            <small>Good Food, Good Mood.</small>
+
+                        </div>
+
+                    </a>
+
+                    <p>
+                        Discover delicious meals, fresh ingredients,
+                        and unforgettable flavours. At Mealora, we
+                        believe great food brings people together.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Links -->
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li><a href="/">Home</a></li>
+
+                        <li><a href="/menu/">Our Menu</a></li>
+
+                        <li><a href="/about/">About Us</a></li>
+
+                        <li><a href="/offers/">Special Offers</a></li>
+
+                        <li><a href="/contact/">Contact Us</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Food Categories -->
+
+                <div class="footer-column">
+
+                    <h3>Food Categories</h3>
+
+                    <ul>
+
+                        <li><a href="#">Pizza &amp; Burgers</a></li>
+
+                        <li><a href="#">Indian Food</a></li>
+
+                        <li><a href="#">Chinese Food</a></li>
+
+                        <li><a href="#">Healthy Meals</a></li>
+
+                        <li><a href="#">Desserts &amp; Beverages</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Customer Support -->
+
+                <div class="footer-column">
+
+                    <h3>Customer Support</h3>
+
+                    <ul>
+
+                        <li><a href="#">Help Center</a></li>
+
+                        <li><a href="#">Track Your Order</a></li>
+
+                        <li><a href="#">FAQs</a></li>
+
+                        <li><a href="#">Privacy Policy</a></li>
+
+                        <li><a href="#">Terms &amp; Conditions</a></li>
+
+                        <li><a href="#">Refund Policy</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Newsletter -->
+
+                <div class="footer-column newsletter">
+
+                    <h3>Stay Connected</h3>
+
+                    <p>
+                        Subscribe to receive delicious updates,
+                        exclusive offers and exciting food deals.
+                    </p>
+
+                    <form class="newsletter-form" method="POST">
+
+                        {% csrf_token %}
+
+                        <input type="email"
+                               name="email"
+                               placeholder="Your email address"
+                               aria-label="Email address"
+                               required>
+
+                        <button type="submit" aria-label="Subscribe">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Payment Methods -->
+
+                    <div class="payment-methods">
+
+                        <span>Secure Payments</span>
+
+                        <div class="payment-icons">
+
+                            <i class="fa-brands fa-cc-visa"></i>
+
+                            <i class="fa-brands fa-cc-mastercard"></i>
+
+                            <i class="fa-brands fa-google-pay"></i>
+
+                            <i class="fa-solid fa-credit-card"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+
+            <div class="footer-bottom">
+
+                <p>
+
+                    &copy; {% now "Y" %} Mealora.
+
+                    All Rights Reserved.
+
+                </p>
+
+                <p>
+
+                    Made with
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    for Food Lovers.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button type="button"
+            class="back-to-top"
+            id="backToTop"
+            aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- ================= GLOBAL JAVASCRIPT ================= -->
+
+    <script src="{% static 'js/base.js' %}"></script>
+
+
+    <script>
+
+        // =========================================
+        // GOOGLE STYLE PROFILE DROPDOWN
+        // =========================================
+
+        (() => {
+
+            const profile = document.getElementById('accountProfile');
+
+            if (!profile) return;
+
+            const toggle = document.getElementById('profileToggle');
+
+            const dropdown = document.getElementById('profileDropdown');
+
+            const close = document.getElementById('profileClose');
+
+
+            function setProfileOpen(open, restoreFocus = false) {
+
+                dropdown.hidden = !open;
+
+                toggle.setAttribute('aria-expanded', String(open));
+
+                if (open) {
+
+                    close.focus();
+
+                } else if (restoreFocus) {
+
+                    toggle.focus();
+
+                }
+
+            }
+
+
+            // Open and close profile
+
+            toggle.addEventListener('click', function () {
+
+                setProfileOpen(dropdown.hidden);
+
+            });
+
+
+            // Close button
+
+            close.addEventListener('click', function () {
+
+                setProfileOpen(false, true);
+
+            });
+
+
+            // Close when clicking outside
+
+            document.addEventListener('click', function (event) {
+
+                if (!profile.contains(event.target) && !dropdown.hidden) {
+
+                    setProfileOpen(false);
+
+                }
+
+            });
+
+
+            // Escape key
+
+            document.addEventListener('keydown', function (event) {
+
+                if (event.key === 'Escape' && !dropdown.hidden) {
+
+                    setProfileOpen(false, true);
+
+                }
+
+            });
+
+        })();
+
+
+
+        // =========================================
+        // GLOBAL DJANGO MESSAGE NOTIFICATIONS
+        // =========================================
+
+        document.querySelectorAll('.mealora-toast').forEach(function (toast) {
+
+            let isClosing = false;
+
+            function hideToast() {
+
+                if (isClosing) return;
+
+                isClosing = true;
+
+                toast.classList.add('toast-hide');
+
+                setTimeout(function () {
+
+                    toast.remove();
+
+                }, 500);
+
+            }
+
+
+            // Automatically hide after 3 seconds
+
+            const timer = setTimeout(hideToast, 3000);
+
+
+            // Manual close button
+
+            const closeBtn = toast.querySelector('.toast-close');
+
+            if (closeBtn) {
+
+                closeBtn.addEventListener('click', function () {
+
+                    clearTimeout(timer);
+
+                    hideToast();
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

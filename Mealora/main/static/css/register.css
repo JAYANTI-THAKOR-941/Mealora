@@ -1,0 +1,648 @@
+/* ===================================
+   MEALORA - REGISTRATION PAGE
+=================================== */
+
+.register-section {
+    --register-primary: #ff7139;
+    --register-hover: #e85a24;
+    --register-dark: #25221f;
+    --register-green: #24563d;
+    --register-cream: #fcf7ef;
+    --register-peach: #ffe2ca;
+
+    min-height: 85vh;
+    padding: 60px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--register-cream);
+}
+
+.register-section * {
+    box-sizing: border-box;
+}
+
+
+/* ===================================
+   MAIN CONTAINER
+=================================== */
+
+.register-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(108, 66, 32, 0.07);
+}
+
+
+/* ===================================
+   LEFT BANNER
+=================================== */
+
+.register-banner {
+    position: relative;
+    padding: 45px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0df,
+        #ffd6b8
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.register-banner::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -100px;
+    bottom: -200px;
+    border-radius: 50%;
+    background: rgba(255, 113, 57, 0.12);
+    z-index: -1;
+}
+
+.register-banner::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -115px;
+    bottom: -190px;
+    border: 1px solid rgba(255, 113, 57, 0.25);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+
+/* ===================================
+   BANNER TAG
+=================================== */
+
+.register-tag {
+    width: fit-content;
+    padding: 10px 18px;
+    background: #fff9f1;
+    color: #c45a2c;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+
+/* ===================================
+   BANNER HEADING
+=================================== */
+
+.register-banner h1 {
+    color: var(--register-dark);
+    font-size: clamp(36px, 4.2vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 0 0 20px;
+}
+
+.register-banner p {
+    color: #82654f;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 370px;
+    margin: 0;
+}
+
+
+/* ===================================
+   FOOD IMAGE
+=================================== */
+
+.register-banner img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    margin: 20px 0;
+    filter: drop-shadow(
+        0 15px 20px rgba(85, 46, 21, 0.12)
+    );
+    animation: mealoraFloat 4s ease-in-out infinite;
+}
+
+@keyframes mealoraFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+/* ===================================
+   BANNER BOTTOM
+=================================== */
+
+.banner-bottom {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: var(--register-green);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+
+/* ===================================
+   RIGHT FORM CONTENT
+=================================== */
+
+.register-content {
+    padding: 55px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.form-tag {
+    width: fit-content;
+    background: #fff1e8;
+    color: var(--register-hover);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.register-content h2 {
+    color: var(--register-dark);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin: 0 0 12px;
+}
+
+.register-description {
+    color: #8b8178;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+
+/* ===================================
+   REGISTRATION FORM
+=================================== */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.register-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.register-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--register-dark);
+}
+
+
+/* ===================================
+   INPUT FIELDS
+=================================== */
+
+.register-form input {
+    width: 100%;
+    height: 54px;
+    padding: 0 17px;
+    background: #fcfaf7;
+    border: 1px solid #eae3da;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--register-dark);
+    transition: all 0.3s ease;
+}
+
+.register-form input::placeholder {
+    color: #a79d93;
+}
+
+.register-form input:hover {
+    border-color: #ffc5a4;
+}
+
+.register-form input:focus {
+    background: #ffffff;
+    border-color: var(--register-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 113, 57, 0.1);
+}
+
+
+/* ===================================
+   REGISTER BUTTON
+=================================== */
+
+.register-btn {
+    width: 100%;
+    height: 55px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #ff8549,
+        #ff6530
+    );
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(255, 113, 57, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+    background: var(--register-hover);
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(255, 113, 57, 0.3);
+}
+
+.register-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ===================================
+   LOGIN LINK
+=================================== */
+
+.login-link {
+    margin: 26px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #8b8178;
+}
+
+.login-link a {
+    color: var(--register-hover);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: var(--register-green);
+    text-decoration: underline;
+}
+
+
+/* ===================================
+   DJANGO MESSAGE CONTAINER
+=================================== */
+
+.register-messages {
+    width: 100%;
+}
+
+
+/* ===================================
+   MESSAGE COMMON DESIGN
+=================================== */
+
+.register-message {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 18px;
+
+    background: #fff0ec;
+    color: #c33d25;
+
+    border: 1px solid #ffd6ca;
+    border-left: 4px solid #f06449;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+
+    animation: registerMessageIn 0.4s ease;
+}
+
+
+/* ===================================
+   SUCCESS MESSAGE
+=================================== */
+
+.register-message.success {
+    background: #ecfdf3;
+    color: #15803d;
+    border-color: #bbf7d0;
+    border-left-color: #22c55e;
+}
+
+
+/* ===================================
+   ERROR MESSAGE
+=================================== */
+
+.register-message.error {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+    border-left-color: #ef4444;
+}
+
+
+/* ===================================
+   WARNING MESSAGE
+=================================== */
+
+.register-message.warning {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+    border-left-color: #f59e0b;
+}
+
+
+/* ===================================
+   INFO MESSAGE
+=================================== */
+
+.register-message.info,
+.register-message.debug {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+    border-left-color: #3b82f6;
+}
+
+
+/* ===================================
+   MESSAGE ICON
+=================================== */
+
+.message-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+
+/* ===================================
+   MESSAGE TEXT
+=================================== */
+
+.message-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ===================================
+   MESSAGE CLOSE BUTTON
+=================================== */
+
+.message-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    background: transparent;
+    color: inherit;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: all 0.3s ease;
+}
+
+.message-close:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+
+/* ===================================
+   MESSAGE AUTO HIDE
+=================================== */
+
+.register-message.hide-message {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
+
+/* ===================================
+   MESSAGE ANIMATION
+=================================== */
+
+@keyframes registerMessageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ===================================
+   TABLET RESPONSIVE
+=================================== */
+
+@media (max-width: 992px) {
+
+    .register-section {
+        padding: 40px 4%;
+    }
+
+    .register-banner {
+        padding: 30px;
+    }
+
+    .register-content {
+        padding: 40px 30px;
+    }
+
+    .register-banner h1 {
+        font-size: 40px;
+    }
+
+    .register-content h2 {
+        font-size: 29px;
+    }
+
+    .register-banner img {
+        height: 240px;
+    }
+
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVE
+=================================== */
+
+@media (max-width: 768px) {
+
+    .register-section {
+        padding: 30px 16px;
+    }
+
+    .register-container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        border-radius: 20px;
+    }
+
+    .register-banner {
+        display: none;
+    }
+
+    .register-content {
+        padding: 35px 25px;
+    }
+
+    .register-content h2 {
+        font-size: 28px;
+    }
+
+    .register-description {
+        font-size: 13px;
+    }
+
+    .register-form {
+        gap: 18px;
+    }
+
+    .register-form input {
+        height: 50px;
+    }
+
+    .register-btn {
+        height: 52px;
+    }
+
+    .register-message {
+        padding: 12px;
+        font-size: 12px;
+        gap: 9px;
+    }
+
+    .message-icon {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ===================================
+   SMALL MOBILE RESPONSIVE
+=================================== */
+
+@media (max-width: 380px) {
+
+    .register-content {
+        padding: 28px 18px;
+    }
+
+    .register-content h2 {
+        font-size: 25px;
+    }
+
+    .register-section {
+        padding: 20px 12px;
+    }
+
+    .register-form input {
+        font-size: 13px;
+    }
+
+    .login-link {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .register-banner img,
+    .register-message {
+        animation: none;
+    }
+
+    .register-section * {
+        transition: none;
+    }
+
+}

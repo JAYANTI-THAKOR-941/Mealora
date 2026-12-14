@@ -1,0 +1,207 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Home - Mealora{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="mealora-hero">
+
+    <div class="container">
+
+        <div class="hero-grid">
+
+            <!-- Main Hero Card -->
+
+            <div class="hero-main">
+
+                <div class="hero-decoration decoration-one"></div>
+                <div class="hero-decoration decoration-two"></div>
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        <i class="fa-solid fa-fire"></i>
+                        GOOD FOOD, GOOD MOOD
+                    </span>
+
+                    <h1>
+                        Great Taste.
+                        <br>
+                        <span>Every Single Bite.</span>
+                    </h1>
+
+                    <p>
+                        Your favourite flavours, freshly prepared
+                        and delivered with love. Discover delicious
+                        food for every craving.
+                    </p>
+
+                    <a href="/menu/" class="hero-btn">
+                        Explore Menu
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+
+                <div class="hero-main-image">
+
+                    <img src="{% static 'images/hero-burger.png' %}"
+                         alt="Delicious burger and crispy french fries"
+                         fetchpriority="high">
+
+                </div>
+
+                <span class="hero-watermark">MEALORA</span>
+
+            </div>
+
+
+            <!-- Healthy Food Card -->
+
+            <div class="hero-card healthy-card">
+
+                <div class="hero-card-content">
+
+                    <span class="card-label">
+                        <i class="fa-solid fa-leaf"></i>
+                        FRESH & HEALTHY
+                    </span>
+
+                    <h2>
+                        Eat Good.
+                        <br>
+                        Feel Good.
+                    </h2>
+
+                    <p>Freshness in every bite.</p>
+
+                    <a href="/menu/?category=healthy"
+                       class="card-link">
+
+                        Discover More
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="hero-card-image">
+
+                    <img src="{% static 'images/hero-salad.png' %}"
+                         alt="Fresh and healthy vegetable salad">
+
+                </div>
+
+            </div>
+
+
+            <!-- Pizza Card -->
+
+            <div class="hero-card pizza-card">
+
+                <div class="hero-card-content">
+
+                    <span class="card-label">
+                        <i class="fa-solid fa-pizza-slice"></i>
+                        CHEESY GOODNESS
+                    </span>
+
+                    <h2>
+                        Pizza
+                        <br>
+                        Perfect.
+                    </h2>
+
+                    <p>More cheese. More happiness.</p>
+
+                    <a href="/menu/?category=pizza"
+                       class="card-link">
+
+                        Explore Pizza
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="hero-card-image">
+
+                    <img src="{% static 'images/hero-pizza.png' %}"
+                         alt="Delicious Italian cheese pizza">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= HERO FEATURES ================= -->
+
+        <div class="hero-features">
+
+            <div class="hero-feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="feature-content">
+                    <h3>Freshly Prepared</h3>
+                    <p>Made with quality ingredients</p>
+                </div>
+
+            </div>
+
+
+            <div class="hero-feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+
+                <div class="feature-content">
+                    <h3>Doorstep Delivery</h3>
+                    <p>Enjoy your favourite food at home</p>
+                </div>
+
+            </div>
+
+
+            <div class="hero-feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <div class="feature-content">
+                    <h3>Made With Love</h3>
+                    <p>Happiness in every single bite</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/home.js' %}"></script>
+
+{% endblock %}

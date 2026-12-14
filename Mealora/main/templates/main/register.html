@@ -1,0 +1,234 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Register - Mealora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-container">
+
+        <!-- ================= LEFT BANNER ================= -->
+
+        <div class="register-banner">
+
+            <span class="register-tag">
+                WELCOME TO MEALORA
+            </span>
+
+            <h1>Good Food.<br>Better Mood.</h1>
+
+            <p>
+                Discover delicious meals, fresh ingredients
+                and flavours you'll love. Join Mealora today!
+            </p>
+
+            <img src="{% static 'images/hero-salad.png' %}"
+                 alt="Mealora Fresh Food">
+
+            <div class="banner-bottom">
+                Fresh Ingredients • Delicious Meals
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT CONTENT ================= -->
+
+        <div class="register-content">
+
+            <span class="form-tag">GET STARTED</span>
+
+            <h2>Create an Account</h2>
+
+            <p class="register-description">
+                Join Mealora and start your delicious journey.
+            </p>
+
+
+            <!-- ================= DJANGO MESSAGES ================= -->
+
+            {% if messages %}
+
+                <div class="register-messages">
+
+                    {% for message in messages %}
+
+                        <div class="register-message {{ message.tags }}"
+                             role="status">
+
+                            <div class="message-icon">
+
+                                {% if 'success' in message.tags %}
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                {% elif 'error' in message.tags %}
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {% elif 'warning' in message.tags %}
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                {% else %}
+
+                                    <i class="fa-solid fa-circle-info"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <span class="message-text">
+                                {{ message }}
+                            </span>
+
+                            <button type="button"
+                                    class="message-close"
+                                    aria-label="Close message">
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ================= REGISTRATION FORM ================= -->
+
+            <form method="POST" class="register-form">
+
+                {% csrf_token %}
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+
+                <!-- Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create your password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- ================= LOGIN LINK ================= -->
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">Login</a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+{% block extra_js %}
+
+<script>
+
+    document.querySelectorAll('.register-message').forEach(function (msg) {
+
+        function hideMessage() {
+
+            msg.classList.add('hide-message');
+
+            setTimeout(function () {
+                msg.remove();
+            }, 500);
+
+        }
+
+        // Automatically hide message after 3 seconds
+
+        const timer = setTimeout(hideMessage, 3000);
+
+
+        // Close message manually
+
+        const closeBtn = msg.querySelector('.message-close');
+
+        if (closeBtn) {
+
+            closeBtn.addEventListener('click', function () {
+
+                clearTimeout(timer);
+
+                hideMessage();
+
+            });
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

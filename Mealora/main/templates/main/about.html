@@ -1,0 +1,326 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}About Us - Mealora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="mealora-about">
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="about-hero">
+
+        <div class="about-hero-content">
+
+            <span class="about-tag">GET TO KNOW US</span>
+
+            <h1>
+                More Than Just Food.
+                <span>It's a Feeling.</span>
+            </h1>
+
+            <p>
+                At Mealora, we believe great food has the power 
+                to bring people together, create happy moments 
+                and make every day a little more delicious.
+            </p>
+
+            <a href="{% url 'menu' %}" class="about-btn">
+                Explore Our Menu &rarr;
+            </a>
+
+        </div>
+
+        <div class="about-hero-image">
+
+            <img src="{% static 'images/hero-burger.png' %}"
+                 alt="Mealora Delicious Food">
+
+            <div class="about-image-label">
+                Good Food. Good Mood.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OUR VALUES
+    ========================== -->
+
+    <section class="about-values">
+
+        <div class="value-card value-green">
+
+            <span class="value-number">01 / FRESHNESS</span>
+
+            <h2>Fresh Ingredients.</h2>
+
+            <p>
+                We believe delicious meals begin with fresh 
+                and carefully selected ingredients.
+            </p>
+
+            <img src="{% static 'images/hero-salad.png' %}"
+                 alt="Fresh Ingredients"
+                 loading="lazy">
+
+        </div>
+
+        <div class="value-card value-orange">
+
+            <span class="value-number">02 / PASSION</span>
+
+            <h2>Made with Love.</h2>
+
+            <p>
+                Every recipe reflects our passion for great 
+                taste and memorable food experiences.
+            </p>
+
+            <img src="{% static 'images/hero-pizza.png' %}"
+                 alt="Food Made with Love"
+                 loading="lazy">
+
+        </div>
+
+        <div class="value-card value-yellow">
+
+            <span class="value-number">03 / HAPPINESS</span>
+
+            <h2>Happy Moments.</h2>
+
+            <p>
+                From quick bites to family meals, we make 
+                every food moment special.
+            </p>
+
+            <img src="{% static 'images/hero-burger.png' %}"
+                 alt="Happy Food Moments"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OUR STORY
+    ========================== -->
+
+    <section class="about-story">
+
+        <div class="story-image">
+
+            <img src="{% static 'images/hero-pizza.png' %}"
+                 alt="The Mealora Food Story"
+                 loading="lazy">
+
+            <div class="story-image-text">
+                A Little Taste of Happiness.
+            </div>
+
+        </div>
+
+        <div class="story-content">
+
+            <span class="about-tag">THE MEALORA STORY</span>
+
+            <h2>
+                Good Food.<br>
+                <span>Good Mood.</span>
+            </h2>
+
+            <p>
+                Mealora was created with a simple idea — food 
+                should be delicious, enjoyable and accessible 
+                to everyone.
+            </p>
+
+            <p>
+                From crispy pizzas and juicy burgers to fresh 
+                salads and satisfying meals, we bring together 
+                exciting flavours for every kind of food lover.
+            </p>
+
+            <p>
+                Our goal is to create an experience that goes 
+                beyond food, making every bite something to 
+                remember.
+            </p>
+
+            <a href="{% url 'menu' %}" class="story-link">
+                Discover Our Flavours &rarr;
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MISSION & VISION
+    ========================== -->
+
+    <section class="about-purpose">
+
+        <div class="about-section-heading">
+
+            <span class="about-tag">WHAT DRIVES US</span>
+
+            <h2>Our Purpose & Passion</h2>
+
+            <p>
+                Building better food experiences, one meal at a time.
+            </p>
+
+        </div>
+
+        <div class="purpose-grid">
+
+            <div class="purpose-card mission-card">
+
+                <span class="purpose-label">01 — OUR MISSION</span>
+
+                <h3>Making Every Meal Special.</h3>
+
+                <p>
+                    To bring delicious food, enjoyable flavours 
+                    and a convenient food experience together, 
+                    making everyday meals more exciting.
+                </p>
+
+            </div>
+
+            <div class="purpose-card vision-card">
+
+                <span class="purpose-label">02 — OUR VISION</span>
+
+                <h3>Creating a Happier Food Community.</h3>
+
+                <p>
+                    To become a trusted food destination where 
+                    people discover new flavours, enjoy their 
+                    favourite meals and share happy moments.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WHY CHOOSE MEALORA
+    ========================== -->
+
+    <section class="about-features">
+
+        <div class="about-section-heading">
+
+            <span class="about-tag">THE MEALORA DIFFERENCE</span>
+
+            <h2>Why Choose Mealora?</h2>
+
+            <p>
+                Everything you love about food, in one place.
+            </p>
+
+        </div>
+
+        <div class="about-feature-grid">
+
+            <div class="about-feature">
+                <div class="feature-icon">🥗</div>
+
+                <h3>Quality Ingredients</h3>
+
+                <p>
+                    Carefully selected ingredients for 
+                    delicious and enjoyable meals.
+                </p>
+            </div>
+
+            <div class="about-feature">
+                <div class="feature-icon">🍕</div>
+
+                <h3>Delicious Variety</h3>
+
+                <p>
+                    Discover a variety of meals for every 
+                    taste and occasion.
+                </p>
+            </div>
+
+            <div class="about-feature">
+                <div class="feature-icon">🛍️</div>
+
+                <h3>Easy Ordering</h3>
+
+                <p>
+                    Explore your favourite dishes with 
+                    a simple online experience.
+                </p>
+            </div>
+
+            <div class="about-feature">
+                <div class="feature-icon">❤️</div>
+
+                <h3>Customer Focused</h3>
+
+                <p>
+                    Your happiness is at the heart of 
+                    everything we aim to deliver.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION
+    ========================== -->
+
+    <section class="about-cta">
+
+        <div class="cta-content">
+
+            <span class="cta-tag">LET'S EAT SOMETHING GOOD</span>
+
+            <h2>Something Delicious Awaits.</h2>
+
+            <p>
+                Discover your next favourite meal and enjoy 
+                the delicious world of Mealora.
+            </p>
+
+            <a href="{% url 'menu' %}" class="cta-btn">
+                Explore Our Menu &rarr;
+            </a>
+
+        </div>
+
+        <div class="cta-image">
+
+            <img src="{% static 'images/hero-salad.png' %}"
+                 alt="Explore Mealora Menu"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
